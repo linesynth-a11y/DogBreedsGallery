@@ -13,7 +13,7 @@ object RetrofitClient {
 
     // Если у вас есть API-ключ, вставьте его сюда.
     // Если нет, оставьте пустым, но учтите, что могут быть лимиты.
-    private const val API_KEY = ""
+    private const val API_KEY = "live_D0XKaELa1sMRM2Wbf8bnLwyz1a4W9QgkIjGnQHtDaMwStTHEKRoxorBC6H1kkRSZ"
 
     private val moshi = Moshi.Builder()
         .add(KotlinJsonAdapterFactory())
