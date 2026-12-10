@@ -1,4 +1,4 @@
-package com.example.dogbreedsgallery.data.remote.dto
+package com.example.dogbreedsgallery.data.remote
 
 import com.squareup.moshi.Json
 

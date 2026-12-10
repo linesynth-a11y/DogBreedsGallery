@@ -1,7 +1,5 @@
 package com.example.dogbreedsgallery.data.remote
 
-import com.example.dogbreedsgallery.data.remote.dto.BreedDto
-import com.example.dogbreedsgallery.data.remote.dto.BreedImageDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 
