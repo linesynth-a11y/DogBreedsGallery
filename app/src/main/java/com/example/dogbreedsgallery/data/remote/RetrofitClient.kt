@@ -7,17 +7,22 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.concurrent.TimeUnit
+import android.util.Log
 
 object RetrofitClient {
     private const val BASE_URL = "https://api.thedogapi.com/v1/"
-
-    // Если у вас есть API-ключ, вставьте его сюда.
-    // Если нет, оставьте пустым, но учтите, что могут быть лимиты.
     private const val API_KEY = "live_D0XKaELa1sMRM2Wbf8bnLwyz1a4W9QgkIjGnQHtDaMwStTHEKRoxorBC6H1kkRSZ"
+
 
     private val moshi = Moshi.Builder()
         .add(KotlinJsonAdapterFactory())
         .build()
+
+    private val loggingInterceptor = HttpLoggingInterceptor { message ->
+        Log.d("OkHttp", message) // <-- Принудительно пишем в Logcat
+    }.apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
 
     val apiService: DogApiService by lazy {
         // 1. Логирование (BODY покажет полный текст ошибки в Logcat)
@@ -29,9 +34,8 @@ object RetrofitClient {
         val client = OkHttpClient.Builder()
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
-            .addInterceptor(loggingInterceptor)
+            .addInterceptor(loggingInterceptor) // <-- Добавляем первым
             .apply {
-                // Если ключ введен, добавляем его в заголовки
                 if (API_KEY.isNotBlank()) {
                     addInterceptor { chain ->
                         val request = chain.request().newBuilder()
